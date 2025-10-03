@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Fragments - Sistema de Biblioteca</title>
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Fragmento Navbar lateral -->
+    <div th:fragment="navbar" class="menu">
+        <div class="sidenav">
+            <a th:href="@{/}">Início</a>
+            <a th:href="#todo">Livros</a>
+            <a th:href="#todo">Categorias</a>
+            
+            <!-- Usuários -->
+            <button class="dropdown-btn">
+                Usuários &#x25BC;
+            </button>
+            <div class="dropdown-container">
+                <a th:href="@{/usuario/form}">Cadastrar</a>
+                <a th:href="@{/usuario/list}">Listar</a>
+            </div>
+            
+            <!-- Empréstimos -->
+            <button class="dropdown-btn">
+                Empréstimos &#x25BC;
+            </button>
+            <div class="dropdown-container">
+                <a th:href="@{/emprestimo/form}">Registrar</a>
+                <a th:href="@{/emprestimo/list}">Listar</a>
+            </div>
+            
+            <!-- Perfil -->
+            <button class="dropdown-btn">
+                Perfil &#x25BC;
+            </button>
+            <div class="dropdown-container">
+                <a th:href="@{/perfil/form}">Editar</a>
+                <a th:href="@{/perfil/view}">Visualizar</a>
+            </div>
+        </div>
+        <script src="/js/script.js"></script>
+    </div>
+</body>
+</html>

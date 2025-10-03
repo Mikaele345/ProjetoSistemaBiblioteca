@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfis</title>
+</head>
+<body>
+<h2>Lista de Perfis</h2>
+<a th:href="@{/perfis/novo}">Novo Perfil</a>
+<table border="1">
+    <tr>
+        <th>ID</th><th>CPF</th><th>Endereço</th><th>Usuário</th><th>Ações</th>
+    </tr>
+    <tr th:each="perfil : ${perfis}">
+        <td th:text="${perfil.id}"></td>
+        <td th:text="${perfil.cpf}"></td>
+        <td th:text="${perfil.endereco}"></td>
+        <td th:text="${perfil.usuario.nome}"></td>
+        <td>
+            <a th:href="@{'/perfis/editar/' + ${perfil.id}}">Editar</a> |
+            <a th:href="@{'/perfis/deletar/' + ${perfil.id}}">Excluir</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

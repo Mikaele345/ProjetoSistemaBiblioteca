@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cadastro de Empréstimo</title>
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <div th:insert="fragments/barraNavegacao :: navbar"></div>
+    <div th:insert="fragments/message :: message"></div>
+
+    <h1>Cadastro de Empréstimo</h1>
+
+    <form th:action="@{/emprestimo/save}" th:object="${emprestimo}" method="post">
+        <label for="idUsuario">Usuário*:</label>
+        <select id="idUsuario" th:field="*{usuario}" required>
+            <option value="" disabled selected>Selecione o usuário</option>
+            <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nome}"></option>
+        </select>
+        <br/><br/>
+
+        <label for="idLivro">Livro*:</label>
+        <select id="idLivro" th:field="*{livro}" required>
+            <option value="" disabled selected>Selecione o livro</option>
+            <option th:each="l : ${livros}" th:value="${l.id}" th:text="${l.titulo}"></option>
+        </select>
+        <br/><br/>
+
+        <label for="idDataEmprestimo">Data do Empréstimo*:</label>
+        <input type="date" id="idDataEmprestimo" th:field="*{dataEmprestimo}" required/>
+        <br/><br/>
+
+        <label for="idDataDevolucao">Data de Devolução:</label>
+        <input type="date" id="idDataDevolucao" th:field="*{dataDevolucao}"/>
+        <br/><br/>
+
+        <button type="submit">Salvar</button>
+        <button type="button" onclick="window.location.href='/emprestimo/list'">Cancelar</button>
+    </form>
+</body>
+</html>

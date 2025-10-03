@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Empréstimos</title>
+</head>
+<body>
+<h2>Lista de Empréstimos</h2>
+<a th:href="@{/emprestimos/novo}">Novo Empréstimo</a>
+<table border="1">
+    <tr>
+        <th>ID</th><th>Livro</th><th>Usuário</th><th>Data Empréstimo</th>
+        <th>Devolução Prevista</th><th>Devolução Real</th><th>Status</th><th>Ações</th>
+    </tr>
+    <tr th:each="emp : ${emprestimos}">
+        <td th:text="${emp.id}"></td>
+        <td th:text="${emp.livro}"></td>
+        <td th:text="${emp.usuario.nome}"></td>
+        <td th:text="${emp.dataEmprestimo}"></td>
+        <td th:text="${emp.dataDevolucaoPrevista}"></td>
+        <td th:text="${emp.dataDevolucaoReal}"></td>
+        <td th:text="${emp.status}"></td>
+        <td>
+            <a th:href="@{'/emprestimos/editar/' + ${emp.id}}">Editar</a> |
+            <a th:href="@{'/emprestimos/deletar/' + ${emp.id}}">Excluir</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

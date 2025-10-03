@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cadastro de Usuário</title>
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Insere a navbar -->
+    <div th:insert="fragments/barraNavegacao :: navbar"></div>
+    
+    <!-- Insere as mensagens -->
+    <div th:insert="fragments/message :: message"></div>
+
+    <h1>Cadastro de Usuário</h1>
+
+    <form th:action="@{/usuario/save}" th:object="${usuario}" method="post">
+        <!-- Nome -->
+        <label for="idNome">Nome*:</label>
+        <input type="text" id="idNome" th:field="*{nome}" placeholder="Informe seu nome" required/>
+        <br/><br/>
+
+        <!-- Email -->
+        <label for="idEmail">Email*:</label>
+        <input type="email" id="idEmail" th:field="*{email}" placeholder="Informe seu email" required/>
+        <br/><br/>
+
+        <!-- Senha -->
+        <label for="idSenha">Senha*:</label>
+        <input type="password" id="idSenha" th:field="*{senha}" placeholder="Informe sua senha" required/>
+        <br/><br/>
+
+        <!-- Perfil -->
+        <label for="idPerfil">Perfil*:</label>
+        <select id="idPerfil" th:field="*{perfil}" required>
+            <option value="" disabled selected>Selecione o perfil</option>
+            <option value="ADMIN">Administrador</option>
+            <option value="USER">Usuário</option>
+        </select>
+        <br/><br/>
+
+        <!-- Submit Button -->
+        <button type="submit">Salvar</button>
+        <!-- Botão de cancelar que apenas redireciona -->
+        <button type="button" onclick="window.location.href='/usuario/list'">Cancelar</button>
+    </form>
+</body>
+</html>
+

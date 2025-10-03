@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Empréstimo</title>
+</head>
+<body>
+<h2>Cadastro de Empréstimo</h2>
+<form th:action="@{/emprestimos/salvar}" th:object="${emprestimo}" method="post">
+    <input type="hidden" th:field="*{id}">
+    Livro: <input type="text" th:field="*{livro}"><br>
+    Data Empréstimo: <input type="date" th:field="*{dataEmprestimo}"><br>
+    Data Devolução Prevista: <input type="date" th:field="*{dataDevolucaoPrevista}"><br>
+    Data Devolução Real: <input type="date" th:field="*{dataDevolucaoReal}"><br>
+    Status:
+    <select th:field="*{status}">
+        <option value="ATIVO">Ativo</option>
+        <option value="DEVOLVIDO">Devolvido</option>
+        <option value="ATRASADO">Atrasado</option>
+    </select><br>
+    Usuário ID: <input type="number" th:field="*{usuario.id}"><br>
+    <button type="submit">Salvar</button>
+</form>
+</body>
+</html>
