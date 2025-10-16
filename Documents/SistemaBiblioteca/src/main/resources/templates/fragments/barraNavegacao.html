@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<!-- Fragmento da barra de navegação -->
+<div th:fragment="navbar">
+    <nav style="background-color:#1a237e; color:white; padding: 15px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-weight:bold; font-size:20px;">
+            📚 Sistema de Biblioteca
+        </div>
+        <div>
+            <a href="/" style="color:white; margin-right:15px; text-decoration:none;">Início</a>
+            <a href="/usuarios" style="color:white; margin-right:15px; text-decoration:none;">Usuários</a>
+            <a href="/perfis" style="color:white; margin-right:15px; text-decoration:none;">Perfis</a>
+            <a href="/emprestimos" style="color:white; text-decoration:none;">Empréstimos</a>
+        </div>
+    </nav>
+</div>
+</body>
+</html>
